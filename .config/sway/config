@@ -19,6 +19,8 @@ set $term foot
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
 set $menu rofi -show drun | xargs swaymsg exec --
+set $browser firefox
+set $kbd_backlight ~/.config/sway/thinklight.sh
 
 # Include this to get the color variable to use later
 include catppuccin-frappe
@@ -31,7 +33,7 @@ default_border pixel 1
 
 ### Output configuration
 #
-output * bg ~/pictures/wallpapers/bridget.png fill
+output * bg ~/Pictures/Wallpapers/bridget.png fill
 #
 # Example configuration:
 #
@@ -74,14 +76,24 @@ output * bg ~/pictures/wallpapers/bridget.png fill
     bindsym XF86AudioMute exec pamixer --toggle-mute 
     bindsym XF86AudioRaiseVolume exec pamixer --increase 5 
     bindsym XF86AudioLowerVolume exec pamixer --decrease 5 
+
+    # Toggle the keyboard light
+    bindsym XF86Launch1 exec $kbd_backlight 
+
     # Start a terminal
     bindsym $mod+Return exec $term
 
     # Kill focused window
-    bindsym $mod+Shift+q kill
+    bindsym $mod+q kill
 
     # Start your launcher
     bindsym $mod+d exec $menu
+
+    # Start a web browser
+    bindsym $mod+Shift+w exec $browser
+
+    # Discord TUI
+    bindsym $mod+m exec $term concord
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
